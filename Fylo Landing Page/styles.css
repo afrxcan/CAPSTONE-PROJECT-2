@@ -1,0 +1,436 @@
+/* 1. Reset and Box Sizing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* Enables smooth scrolling for anchor links */
+}
+
+/* 2. Global Variables (Colors) */
+:root {
+  --main-bg: hsl(218, 28%, 13%);
+  --intro-bg: hsl(217, 28%, 15%);
+  --footer-bg: hsl(216, 53%, 9%);
+  --testimonials-bg: hsl(219, 30%, 18%);
+  --cyan: hsl(176, 68%, 64%);
+  --blue: hsl(198, 60%, 50%);
+  --white: hsl(0, 0%, 100%);
+}
+
+/* 3. Body Styles */
+body {
+  font-family: 'Open Sans', sans-serif;
+  background-color: var(--main-bg);
+  color: var(--white);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* 4. Heading Styles */
+h1, h2, h3, h4 {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+/* 5. Image Reset */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Attribution (moved from HTML) */
+.attribution { font-size: 11px; text-align: center; margin-top: 2rem; }
+.attribution a { color: var(--cyan); }
+
+/* Header & Navigation */
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between; /* Pushes items to opposite ends */
+  align-items: center;            /* Aligns them vertically in the middle */
+  padding: 1.5rem;                /* Adds breathing room around the edges */
+}
+
+/* Logo Size */
+header img {
+  width: 80px;      /* Compact size for mobile */
+}
+
+/* The Navigation List */
+nav ul {
+  display: flex;    /* Makes the list items sit in a row */
+  list-style: none; /* Removes the bullet points */
+  gap: 1rem;        /* Adds space between the links */
+}
+
+/* The Links */
+nav a {
+  text-decoration: none; /* Removes the underline */
+  color: var(--white);
+  opacity: 0.8;          /* Makes them slightly dim */
+  transition: opacity 0.3s;
+}
+
+nav a:hover {
+  opacity: 1;            /* Brightens them up when you hover */
+  text-decoration: underline;
+}
+
+@media (min-width: 750px) {
+  header {
+    padding: 1.5rem 3rem;
+  }
+  header img {
+    width: 140px;   /* Larger size for desktop */
+  }
+  nav ul {
+    gap: 2rem;
+  }
+}
+
+/* Hero Section (Intro) */
+/* Hero Section */
+.intro {
+  background-color: var(--intro-bg); /* Slightly lighter blue than the body */
+  text-align: center;                /* Centers text and images */
+  padding: 3rem 2rem;                /* Adds space inside the box */
+}
+
+.intro img {
+  width: 100%;
+  max-width: 500px;      /* Stops the image from getting too huge */
+  margin-bottom: 2rem;   /* Space below the image */
+}
+
+.intro h1 {
+  font-size: 2rem;
+  max-width: 600px;      /* Keeps the title from stretching too wide */
+  margin: 0 auto 1.5rem; /* "auto" on left/right centers the block */
+  line-height: 1.4;
+}
+
+.intro p {
+  max-width: 550px;
+  margin: 0 auto 2rem;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.intro button {
+  background: linear-gradient(to right, var(--cyan), var(--blue)); /* The gradient color! */
+  border: none;
+  border-radius: 2rem;   /* Makes the button round (pill shape) */
+  padding: 1rem 3rem;    /* Makes the button big and clickable */
+  color: var(--white);
+  font-weight: 700;
+  cursor: pointer;       /* Shows the hand icon when hovering */
+  font-size: 1rem;
+}
+
+/* Hover state for all buttons */
+button:hover {
+  opacity: 0.8; /* Makes the button slightly transparent/lighter */
+  transition: opacity 0.3s;
+}
+
+/* Features Section */
+/* Features */
+.features {
+  padding: 5rem 2rem;
+  max-width: 1000px; /* Keeps the grid from getting too wide on huge screens */
+  margin: 0 auto;    /* Centers the whole block */
+}
+
+.feature {
+  text-align: center; /* Centers the icon and text */
+  padding: 1.5rem;
+}
+
+.feature img {
+  margin-bottom: 1.5rem;
+  height: 75px;      /* Ensures all icons are the same size */
+}
+
+
+@media (min-width: 750px) {
+  .features {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Creates 2 equal columns */
+    gap: 5rem;
+    }
+}
+
+/* Stay Productive Section */
+.productive {
+  padding: 5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column; /* Stacked on mobile */
+  align-items: center;
+  gap: 3rem;
+}
+
+.productive img {
+  width: 100%;
+  max-width: 500px;
+}
+
+.productive-content {
+  max-width: 500px;
+}
+
+.productive-content h2 {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.productive-content p {
+  margin-bottom: 1.5rem;
+  opacity: 0.8;
+}
+
+.productive-content a {
+  color: var(--cyan);
+  text-decoration: none;
+  border-bottom: 1px solid var(--cyan); /* Adds a custom underline */
+  padding-bottom: 4px;
+}
+
+.productive-content a:hover {
+  color: var(--white);
+  border-bottom-color: var(--white);
+}
+
+/* Desktop Layout */
+@media (min-width: 750px) {
+  .productive {
+    flex-direction: row; /* Puts image and text side-by-side */
+    text-align: left;    /* Aligns text to the left on desktop */
+  }
+}
+
+/* Testimonials Section */
+/* Testimonials */
+.testimonials {
+  padding: 5rem 2rem;
+  display: grid;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative; /* Creates an anchor point for the quotes */
+  z-index: 1;
+}
+
+.bg-quotes {
+  position: absolute;
+  top: 4rem;  /* Moves it to sit just above the first card */
+  left: 2rem;
+  z-index: -1; /* Puts it behind the cards */
+  width: 30px;
+}
+
+.card {
+  background-color: var(--testimonials-bg); /* Dark blue card background */
+  padding: 2rem;
+  border-radius: 0.5rem; /* Slightly rounded corners */
+}
+
+.user-info {
+  display: flex;
+  align-items: center; /* Lines up the text with the image */
+  margin-top: 1.5rem;
+  gap: 1rem;
+}
+
+.user-info img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%; /* This makes the square image a perfect circle! */
+}
+
+.user-info h4 {
+  font-size: 0.9rem;
+  margin-bottom: 0.2rem;
+}
+
+/* Desktop Grid for Testimonials */
+@media (min-width: 750px) {
+  .testimonials {
+    grid-template-columns: repeat(3, 1fr); /* Creates 3 equal columns */
+  }
+
+  .bg-quotes {
+    width: 50px; /* Makes it larger on desktop */
+    top: 3rem;
+    left: 1.5rem;
+  }
+}
+
+/* Sign Up Section (CTA) */
+/* Sign Up */
+.cta {
+  background-color: var(--intro-bg);
+  padding: 3rem 2rem;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 5rem; /* Adds space below it */
+  border-radius: 0.5rem;
+}
+
+.cta h2 {
+  font-size: 1.5rem;
+}
+
+.cta p {
+  margin-bottom: 2rem;
+}
+
+.cta form {
+  display: flex;
+  flex-direction: column; /* Stacked on mobile */
+  gap: 1rem;
+}
+
+.cta input {
+  padding: 1rem 2rem;
+  border-radius: 2rem;
+  border: none;
+  width: 100%;
+}
+
+.cta button {
+  background: linear-gradient(to right, var(--cyan), var(--blue));
+  border: none;
+  border-radius: 2rem;
+  padding: 1rem 2rem;
+  color: var(--white);
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+}
+
+/* Desktop Layout for Form */
+@media (min-width: 750px) {
+  .cta form {
+    flex-direction: row; /* Side by side on desktop */
+  }
+  
+  .cta input {
+    flex-grow: 1; /* Input stretches to fill the empty space */
+  }
+  
+  .cta button {
+    width: auto; /* Button shrinks to fit text */
+    min-width: 200px;
+  }
+}
+
+/* Footer Section */
+/* Footer */
+footer {
+  background-color: var(--footer-bg);
+  padding: 5rem 2rem;
+  color: var(--white);
+  font-size: 1rem;
+}
+
+footer > img {
+  width: 150px;
+  margin-bottom: 2rem;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start; /* Aligns icon with the top of the text */
+  gap: 1.5rem;
+}
+
+.info-item img {
+  width: 18px;
+  margin-top: 5px; /* Nudges icon down slightly to match text line-height */
+}
+
+footer ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+footer a {
+  color: var(--white);
+  text-decoration: none;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+footer a:hover {
+  opacity: 1;
+  color: var(--cyan);
+}
+
+/* Social Icons */
+/* Socials */
+.social-links {
+  display: flex;
+  justify-content: center; /* Centers them on mobile */
+  gap: 1rem;
+}
+
+.social-links a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--white);
+  border-radius: 50%; /* Makes them perfect circles */
+  color: var(--white);
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.social-links a:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+/* Desktop Footer Grid */
+@media (min-width: 750px) {
+  .footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr; /* Updated to 4 columns */
+    gap: 4rem;
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
